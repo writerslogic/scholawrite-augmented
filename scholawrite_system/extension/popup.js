@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (result.username !== undefined){
             loginForm.style.display = "none";
             usernameInput = result.username;
-            welcomeMessage.innerHTML = "Welcome, " + result.username;
+            welcomeMessage.textContent = "Welcome, " + result.username;
             welcomeMessage.style.display = "block";
             logout.style.display = "block";
             chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   console.log('Data saved successfully!');
                 });
                 loginForm.style.display = "none";
-                welcomeMessage.innerHTML = "Welcome, " + usernameInput;
+                welcomeMessage.textContent = "Welcome, " + usernameInput;
                 welcomeMessage.style.display = "block";
                 logout.style.display = "block";
                 chrome.runtime.sendMessage({message: "username", username: usernameInput});
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.log('username saved successfully!');
                 });
                 regForm.style.display = "none";
-                welcomeMessage.innerHTML = "Welcome, " + usernameInput;
+                welcomeMessage.textContent = "Welcome, " + usernameInput;
                 welcomeMessage.style.display = "block";
                 logout.style.display = "block";
                 chrome.runtime.sendMessage({message: "username", username: usernameInput});

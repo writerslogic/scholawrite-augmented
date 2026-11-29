@@ -1,3 +1,4 @@
+import os
 from modules.utils import *
 from modules.monitor import initialize_admin_data, initialize_file_data, initialize_user_data, load_chunk_by_time, load_chunk_by_file, load_chunk_by_user
 
@@ -93,7 +94,8 @@ def save():
         annotation.update_one(match, {"$set": new_doc}, upsert=True)
         return jsonify({"message": "success"}), 200
     except Exception as e:
-        return jsonify({"message": str(e)}), 500
+        app.logger.exception("annotation request failed")
+        return jsonify({"message": "internal error"}), 500
 
 
 @app.route('/api/load', methods=['GET'])
@@ -109,7 +111,8 @@ def load():
 
         return jsonify(loadData), 200
     except Exception as e:
-        return jsonify({"message": str(e)}), 500
+        app.logger.exception("annotation request failed")
+        return jsonify({"message": "internal error"}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

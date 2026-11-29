@@ -428,7 +428,7 @@ window.addEventListener('load', async function() {
 
     $("#switchFile").on("click", function() {
         var selectedOption = $("#title").val();
-        window.location.href = "/monitoruser?project_id="+selectedOption;
+        window.location.href = "/monitoruser?project_id="+encodeURIComponent(selectedOption);
     });
 
     $("#download").on("click", downloadFile);
