@@ -36,7 +36,7 @@ document.onreadystatechange = function () {
                 setMainLoader();
                 var dropdown = document.getElementById("projectid");
                 var selectedOption = dropdown.options[dropdown.selectedIndex].value;
-                window.location.href = "/monitor?project_id="+selectedOption;
+                window.location.href = "/monitor?project_id="+encodeURIComponent(selectedOption);
             });
         }
         var ctx = document.getElementById('verticalChart').getContext('2d');

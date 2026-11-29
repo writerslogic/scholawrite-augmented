@@ -25,6 +25,22 @@ paragraph_layout = {}
 paragraph_data = {}
 
 
+PROJECTS_ROOT = os.path.realpath("projects")
+
+
+def safe_project_dir(paper_url):
+    """Resolve a client-supplied project path, confined to PROJECTS_ROOT.
+
+    Raises ValueError if the path escapes the projects directory.
+    """
+    if not isinstance(paper_url, str):
+        raise ValueError("invalid project path")
+    resolved = os.path.realpath(paper_url)
+    if not resolved.startswith(PROJECTS_ROOT + os.sep):
+        raise ValueError("invalid project path")
+    return resolved
+
+
 def title_to_projectId(paperUrl):
     title = paperUrl.split("/")[-1]
     projectId = title_to_projectId_dict[title]
@@ -114,7 +130,7 @@ def run_synctex(coordinates):
         page_number = coordinates["pageNumber"]
         x = coordinates["left"]
         y = coordinates["top"]
-        directory = coordinates["paperUrl"]
+        directory = safe_project_dir(coordinates["paperUrl"])
 
         command = ["synctex", "edit", "-o", f"{page_number}:{x}:{y}:main.pdf", "-d", directory]
         result = subprocess.run(command, text=True, capture_output=True)
@@ -152,6 +168,7 @@ def get_meta_data(file, paper_url):
 
 def find_new_paragraph_range(file, line_num, folder_path):
     file_path = ""
+    folder_path = safe_project_dir(folder_path)
 
     for (dirpath, dirnames, filenames) in os.walk(folder_path):
         if file in filenames:
@@ -238,13 +255,15 @@ def find_new_paragraph_range(file, line_num, folder_path):
 
 
 def save_to_disk(path_to_folder, combined_data):
-    with open(path_to_folder + '/paragraph.pkl', 'wb') as file:
+    path_to_folder = safe_project_dir(path_to_folder)
+    with open(os.path.join(path_to_folder, 'paragraph.pkl'), 'wb') as file:
         pickle.dump(combined_data, file)
 
 
 def load_from_disk(path_to_folder):
+    path_to_folder = safe_project_dir(path_to_folder)
     try:
-        with open(path_to_folder + '/paragraph.pkl', 'rb') as file:
+        with open(os.path.join(path_to_folder, 'paragraph.pkl'), 'rb') as file:
             combined_data = pickle.load(file)
     except FileNotFoundError:
         combined_data = [{}, {}, {}]

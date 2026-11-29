@@ -6,6 +6,7 @@ from modules.plot import *
 from modules.sankey import get_annotation_document, plot_sankey_diagram, project_names
 from modules.visual import *
 
+from flask import abort
 import plotly.utils
 import json
 
@@ -33,6 +34,11 @@ def get_default_date():
             "minmonth": f"{earliest_string_list[0]}-{earliest_string_list[1]}",}
 
     return data
+
+
+@app.errorhandler(ValueError)
+def handle_invalid_path(_error):
+    return jsonify({"error": "invalid project path"}), 400
 
 
 @app.route('/favicon.ico')
@@ -209,7 +215,11 @@ def render_main_page():
 
 @app.route("/projects/<path:project_name>", methods = ['GET'])
 def find_file_name(project_name):
-    return send_from_directory(f"./projects/{project_name}", "main.pdf")
+    try:
+        project_dir = safe_project_dir(os.path.join("projects", project_name))
+    except ValueError:
+        abort(404)
+    return send_from_directory(project_dir, "main.pdf")
 
 
 @app.route("/api/section", methods=["POST"])
@@ -249,7 +259,12 @@ def send_map():
 
     ret_data = {}
 
-    if os.path.exists(paper_url+"/main.synctex.gz"):
+    try:
+        paper_url = safe_project_dir(paper_url)
+    except ValueError:
+        return jsonify({"error": "invalid project path"}), 400
+
+    if os.path.exists(os.path.join(paper_url, "main.synctex.gz")):
         ret_data["isavailable"] = True
         combined_data = load_from_disk(paper_url)
         ret_data.update(combined_data[2])
@@ -273,4 +288,4 @@ def get_500_edit():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=3475)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", port=3475)
