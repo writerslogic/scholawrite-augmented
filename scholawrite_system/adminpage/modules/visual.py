@@ -36,7 +36,7 @@ def safe_project_dir(paper_url):
     if not isinstance(paper_url, str):
         raise ValueError("invalid project path")
     resolved = os.path.realpath(paper_url)
-    if os.path.commonpath([resolved, PROJECTS_ROOT]) != PROJECTS_ROOT or resolved == PROJECTS_ROOT:
+    if not resolved.startswith(PROJECTS_ROOT + os.sep):
         raise ValueError("invalid project path")
     return resolved
 
