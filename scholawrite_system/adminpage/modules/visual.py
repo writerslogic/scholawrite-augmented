@@ -127,9 +127,9 @@ def load_chunk_by_file(projectID, skip, file):
 
 def run_synctex(coordinates):
     try:
-        page_number = coordinates["pageNumber"]
-        x = coordinates["left"]
-        y = coordinates["top"]
+        page_number = int(coordinates["pageNumber"])
+        x = float(coordinates["left"])
+        y = float(coordinates["top"])
         directory = safe_project_dir(coordinates["paperUrl"])
 
         command = ["synctex", "edit", "-o", f"{page_number}:{x}:{y}:main.pdf", "-d", directory]
