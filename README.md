@@ -248,3 +248,11 @@ Also cite the original ScholaWrite dataset when using its data or derived artifa
 ## License
 
 The original ScholaWrite code carries the root [MIT License](LICENSE). The augmentation package declares Apache-2.0 in its [package metadata](augmented/pyproject.toml). The ScholaWrite seed dataset lists Apache-2.0 alongside additional access, redistribution, privacy, and permitted-use restrictions; derivatives must retain those restrictions. See [Attribution and License](augmented/docs/ATTRIBUTION_AND_LICENSE.md) for the recorded derivative-release permission and governing data terms.
+
+## Contributing
+
+[See the contribution guidelines.](CONTRIBUTING.md)
+
+## Security
+
+[Report vulnerabilities through the security policy.](SECURITY.md)
